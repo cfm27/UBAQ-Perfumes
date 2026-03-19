@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "আপনি (গ্রাহক) আমাদের ওয়েবসাইটে অর্ডার দিলে আপনার অর্ডার প্রসেস হওয়ার পূর্বে আপনি অর্ডার/পেমেন্ট পরিবর্তন করতে পারেন; অর্থাৎ (অর্ডার প্রসেস হওয়ার পূর্বে অর্ডার পরিবর্তন করা যাবে)\n• অর্ডার প্রসেস হওয়ার পর অর্ডার পরিবর্তন: অর্ডার প্রসেস হওয়ার পর অর্ডার পরিবর্তন করা যাবে না। যদি অর্ডার পরিবর্তন করতে চান, তবে আপনাকে অর্ডার ক্যান্সেল করে নতুন অর্ডার দিতে হবে। অর্ডার প্রসেস হওয়ার পর (অর্ডার প্রসেস হওয়ার পর) অর্ডার পরিবর্তন করা যাবে না। আপনি যদি অর্ডার ক্যান্সেল করেন তবে আপনার পেমেন্ট রিফান্ড হবে না এবং আপনার অর্ডার ক্যান্সেল হবে, তাই অর্ডার প্রসেস হওয়ার পূর্বে অর্ডার পরিবর্তন করুন।\n5. Cancellation Policy / অ্যানুলমেন্ট পলিসি\nEnglish:\n• Before Processing: You can cancel your order within 3 hours of placing it for a full refund, as long as it hasn't been packed",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983819,
+  "id": "202603082329352df1943e15ef43b3",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202603082329352df1943e15ef43b3",
+  "usage": {
+    "completion_tokens": 731,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5252,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 5983
+  }
+}

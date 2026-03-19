@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "3. Return and Refund Policy / রিটার্ন ও রিফান্ড পলিসি\nEnglish:\nDue to hygiene and safety reasons related\nto personal care products, we have a strict\nreturn policy.\n• No Returns on Opened Items: We do not\naccept returns or exchanges if the seal is\nbroken or the product has been used,\nsimply because you \"did not like the smell.\"\n• Eligibility for Return: Returns are only\naccepted in the following cases:\n1. Wrong Product: You received a\ndifferent product than what you ordered.\n2. Damaged Product: The product bottle is\nleaking or damaged during transit.\n3. Expired Product: The product has\npassed its expiry date.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983675,
+  "id": "2026030823274502ed49baa7b445d9",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026030823274502ed49baa7b445d9",
+  "usage": {
+    "completion_tokens": 165,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5252,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 5417
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "• After Dispatch: Once the order has been shipped, it cannot be cancelled.\n• Our Right to Cancel: We reserve the right to cancel any order due to unforeseen circumstances (e.g., product unavailability, technical error on pricing). In such cases, a full refund will be issued.\n\nঅর্ডার:\n• ডিসপ্যাচের পর: অর্ডার পাঠানোর পর তা বাতিল করা যাবে না।\n• আমাদের অর্ডার বাতিলের অধিকার: অপ্রত্যাশিত পরিস্থিতির (যেমন, পণ্যের অপ্রাপ্যতা, মূল্য নির্ধারণে কারিগরি ত্রুটি) কারণে আমরা যে কোন অর্ডার বাতিল করার অধিকার সংরক্ষণ করে রাখি। এমন ক্ষেত্রে সম্পূর্ণ রিফান্ড দেওয়া হবে।",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983838,
+  "id": "202603082330197eb93aed3bce49ad",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202603082330197eb93aed3bce49ad",
+  "usage": {
+    "completion_tokens": 375,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5072,
+    "prompt_tokens_details": {
+      "cached_tokens": 25
+    },
+    "total_tokens": 5447
+  }
+}

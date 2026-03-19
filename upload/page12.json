@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "⚠️ গুরুত্বপূর্ণ নোট (Important Note):\n1. [ Website Name] এবং [Email/Phone Number] সহ সমস্ত তথ্য সঠিক থাকা অপরিহার্য।\n2. সম্পূর্ণ বিবরণ দেখুন আমাদের ওয়েবসাইটের শর্তাবলী পৃষ্ঠায় (লিংক: www.yoursite.com/terms-and-conditions)।\n3. পণ্য পৃষ্ঠায় (Product Page) উল্লেখ করা আছে: \"স্বাস্থ্যবিধি কারণে খোলা বা ব্যবহৃত পারফিউম ফেরত দেওয়া যাবে না।\" (For hygiene reasons, opened or used perfumes cannot be returned.)",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983860,
+  "id": "202603082330394a46dbe56b084567",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202603082330394a46dbe56b084567",
+  "usage": {
+    "completion_tokens": 332,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5072,
+    "prompt_tokens_details": {
+      "cached_tokens": 25
+    },
+    "total_tokens": 5404
+  }
+}

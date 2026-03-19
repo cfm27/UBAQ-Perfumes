@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "2. Delivery Policy / ডেলিভারি পলিসি\nEnglish:\n• Shipping Areas: We currently deliver all over Bangladesh.\n• Delivery Fee: A flat delivery fee of ৳ 120 applies for orders under ৳1000. Orders of ৳1500 or more qualify for FREE delivery.\n• Timeframe:\n• Inside RAJSHAHI Division: 1–3 business days.\n• Outside RAJSHAHI Division: 3–7 business days.\n• Tracking: Once your order is dispatched, a tracking ID will be sent to your mobile number via SMS.\n• Delivery Attempt: Our courier partner will make 2 delivery attempts. If delivery fails both times, the package will be",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983648,
+  "id": "202603082327234e8ca55b223b43a7",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202603082327234e8ca55b223b43a7",
+  "usage": {
+    "completion_tokens": 157,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5252,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 5409
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "UBAQ PERFUMES",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983862,
+  "id": "2026030823310014f88c6e1e874bef",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026030823310014f88c6e1e874bef",
+  "usage": {
+    "completion_tokens": 8,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5072,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 5080
+  }
+}

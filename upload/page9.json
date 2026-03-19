@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "delivering your order.\n• Data Security: Your information is\nencrypted using SSL (Secure Socket Layer)\ntechnology. We do not store your credit/\ndebit card information; all payments are\nsecurely processed through our payment\ngateway partners.\n• Third Party Sharing: We do not sell,\ntrade, or transfer your personally\nidentifiable information to outside\nparties. This does not include trusted third\nparties (like courier services) who assist\nus in operating our website or delivering\nyour order, as long as they agree to keep\nthis information confidential.\nবাংলা:\n• ডেটা সিকিউরিটি: আপনার তথ্য এনক্রিপ্ট করা হয়, এসএসএল (সিকিউর\nসকেট লেয়ার) প্রযুক্তি ব্যবহার করে। আমরা আপনার ক্রেডিট/\nডেবিট কার্ড তথ্য সংরক্ষণ করি না; সমস্ত অর্থ\nপ্রদান আমাদের পেমেন্ট\nগেটওয়ে অংশীদারদের মাধ্যমে নিরাপদে প্রক্রিয়াজাত করা\nহয়।\n• তৃতীয় পক্ষ শেয়ারিং: আমরা আপনার ব্যক্তিগত\nপরিচয়যোগ্য তথ্য বাইরের\nপক্ষের কাছে বিক্রি, বাণিজ্য বা হস্তান্তর করি না।\nএটি আমাদের ওয়েবসাইট পরিচালনা বা আপনার অর্ডার\nসরবরাহ করতে সাহায্য করে এমন বিশ্বস্ত তৃতীয়\nপক্ষগুলি (যেমন কুরিয়ার পরিষেবা) অন্তর্ভুক্ত করে না,\nযতক্ষণ না তারা এই তথ্য গোপন রাখতে সম্মত হয়।",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983775,
+  "id": "20260308232839cf53a127e0f34323",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260308232839cf53a127e0f34323",
+  "usage": {
+    "completion_tokens": 794,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5252,
+    "prompt_tokens_details": {
+      "cached_tokens": 25
+    },
+    "total_tokens": 6046
+  }
+}

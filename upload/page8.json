@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "2. পরিবহণ খরচ: আমাদের কোম্পানী থেকে পাঠানো হবে পরিবহণ খরচ\n3. পরিবহণের সময়: আমাদের কোম্পানী থেকে রাত\n(দিন\n• ফিজিয়াল ডেলিভারী সেবা: আপনি অর্ডার দেওয়ার 28 ঘন্টা\nপরে আপনার ঠিকানায় পাঠানো হবে কোরিয়ার সার্ভিস\nএর মাধ্যমে। আপনি আমাদের ওয়েবসাইটে অর্ডার\nদেওয়ার সময় পরিবহণ সেবা নির্বাচন করতে পারেন।\n• ফাস্ট ডেলিভারী: কোরিয়ার অর্ডার গ্রহণ করে আমরা আপনার\nঠিকানায়, ২-৯ কর্মদিবসের মধ্যে পাঠানো হবে কোরিয়ার\n(সপ্তাহান্ত বাদে ছুটির দিন বাদে) মাধ্যমে আপনার ঠিকানায়\nপাঠানো হবে।\n4. Privacy Policy / গোপনীয়তা নীতি\nEnglish:\n• Information Collection: We collect your\nname, address, phone number, and email\nonly for the purpose of processing and",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983718,
+  "id": "20260308232810d24c40d4c11a4803",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260308232810d24c40d4c11a4803",
+  "usage": {
+    "completion_tokens": 603,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5252,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 5855
+  }
+}

@@ -1,0 +1,334 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model for customers and admins
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  phone         String?   @unique
+  name          String?
+  password      String
+  role          String    @default("customer") // customer, admin, super_admin
+  avatar        String?
+  language      String    @default("en") // en, bn
+  theme         String    @default("system") // light, dark, system
+  emailVerified Boolean   @default(false)
+  phoneVerified Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  orders        Order[]
+  wishlist      Wishlist[]
+  cart          Cart[]
+  reviews       Review[]
+  addresses     Address[]
+  subscriptions Subscription[]
+  activityLogs  ActivityLog[]
+  feedbacks     Feedback[]
+}
+
+// Address for shipping
+model Address {
+  id           String  @id @default(cuid())
+  userId       String
+  name         String
+  phone        String
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String?
+  postalCode   String
+  country      String  @default("Bangladesh")
+  isDefault    Boolean @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user  User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([userId])
+}
+
+// Product category
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  nameEn      String
+  nameBn      String?
+  slug        String   @unique
+  description String?
+  image       String?
+  parentId    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@index([parentId])
+}
+
+// Product model
+model Product {
+  id              String   @id @default(cuid())
+  name            String
+  nameEn          String
+  nameBn          String?
+  slug            String   @unique
+  description     String?
+  descriptionEn   String?
+  descriptionBn   String?
+  categoryId      String?
+  brand           String?
+  fragranceType   String   // Floral, Woody, Citrus, Cool
+  gender          String   // Men, Women, Unisex
+  season          String?  // Summer, Winter, All
+  topNotes        String?
+  middleNotes     String?
+  baseNotes       String?
+  longevity       String?  // 1-2 hours, 3-4 hours, 5-6 hours, 7+ hours
+  sillage         String?  // Intimate, Moderate, Strong
+  images          String   // JSON array of image URLs
+  mainImage       String?
+  isOriginal      Boolean  @default(false) // UBAQ Originals
+  isLuxuryBottle  Boolean  @default(false) // Standalone decorative bottles
+  tier            String   @default("middle") // top, middle, low
+  inStock         Boolean  @default(true)
+  stockQuantity   Int      @default(0)
+  rating          Float    @default(0)
+  reviewCount     Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  category    Category?       @relation(fields: [categoryId], references: [id])
+  variants    ProductVariant[]
+  wishlist    Wishlist[]
+  cart        Cart[]
+  reviews     Review[]
+  orderItems  OrderItem[]
+  discounts   Discount[]
+  comparisons ProductComparison[] @relation("ProductComparisonItems")
+
+  @@index([categoryId])
+  @@index([fragranceType])
+  @@index([gender])
+  @@index([season])
+}
+
+// Product variants for different sizes (30ml, 50ml, 100ml)
+model ProductVariant {
+  id        String   @id @default(cuid())
+  productId String
+  size      Int      // 30, 50, 100 (ml)
+  price     Float
+  mrp       Float    // Original price
+  sku       String   @unique
+  stock     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, size])
+  @@index([productId])
+}
+
+// Wishlist
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+  @@index([productId])
+}
+
+// Cart
+model Cart {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  variantId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([productId])
+}
+
+// Order
+model Order {
+  id              String   @id @default(cuid())
+  orderNumber     String   @unique
+  userId          String?
+  addressId       String?
+  status          String   @default("pending") // pending, processing, shipped, delivered, cancelled
+  paymentStatus   String   @default("pending") // pending, paid, failed, refunded
+  paymentMethod   String?
+  subtotal        Float
+  discount        Float    @default(0)
+  shippingCost    Float    @default(0)
+  total           Float
+  notes           String?
+  invoiceUrl      String?
+  
+  // Guest customer info (for orders without user account)
+  customerName    String?
+  customerEmail   String?
+  customerPhone   String?
+  customerAddress String?
+  customerCity    String?
+  customerPostalCode String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user    User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  address Address?    @relation(fields: [addressId], references: [id])
+  items   OrderItem[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+// Order items
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  productId   String
+  variantId   String
+  productName String
+  size        Int
+  price       Float
+  quantity    Int
+  total       Float
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+// Reviews and ratings
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  rating    Int      // 1-5
+  title     String?
+  comment   String?
+  isVerified Boolean @default(false) // Only verified purchasers
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+}
+
+// Discounts and offers
+model Discount {
+  id          String   @id @default(cuid())
+  name        String
+  nameEn      String
+  nameBn      String?
+  type        String   // percentage, bogo (buy one get one)
+  value       Float    // percentage value or 0 for bogo
+  code        String?  @unique
+  minPurchase Float?
+  maxDiscount Float?
+  startDate   DateTime
+  endDate     DateTime
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products Product[]
+}
+
+// Newsletter subscriptions
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String?
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([email])
+}
+
+// Activity logging for personalization
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String   // view, click, search, filter
+  details   String?  // JSON
+  productId String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([action])
+}
+
+// User feedback (Happy, Confused, Bad)
+model Feedback {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // happy, confused, bad
+  page      String?
+  message   String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+}
+
+// Product comparison sessions
+model ProductComparison {
+  id        String    @id @default(cuid())
+  sessionId String    @unique
+  createdAt DateTime  @default(now())
+  products  Product[] @relation("ProductComparisonItems")
+
+  @@index([sessionId])
+}
+
+// Quiz results
+model QuizResult {
+  id           String   @id @default(cuid())
+  sessionId    String
+  answers      String   // JSON
+  recommendations String // JSON array of product IDs
+  createdAt    DateTime @default(now())
+
+  @@index([sessionId])
+}

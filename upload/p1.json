@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Website Policies & Terms of Service\nওয়েবসাইট নীতিমালা ও পরিষেবা শর্তাবলী\n1. Terms of Service / পরিষেবা শর্তাবলী\nEnglish:\nWelcome to UBAQ PERFUMES. By accessing\nor purchasing from our website, you agree\nto be bound by the following terms:\n• Eligibility: You must be at least 12 years\nold to purchase from our site. By placing\nan order, you confirm that you are legally\ncapable of entering into binding contracts.\n• Product Information: We strive to display\nthe colors and scents of our products\naccurately. However, we cannot guarantee\nthat your monitor's display or your",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983668,
+  "id": "20260308232740e0fc661662594e68",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260308232740e0fc661662594e68",
+  "usage": {
+    "completion_tokens": 192,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5138,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 5330
+  }
+}

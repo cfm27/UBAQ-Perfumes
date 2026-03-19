@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Perception of the scent will be 100%\naccurate.\n• Pricing: All prices are in BDT (Bangladeshi\nTaka) and include VAT unless stated\notherwise. We reserve the right to modify\nprices without prior notice.\n• Availability: All orders are subject to\nproduct availability. If an item is out of\nstock, we will notify you and offer a\nreplacement or a full refund.\n• Usage: Our perfumes are for external\nuse only. We are not liable for any allergic\nreactions; please check the ingredients\nbefore use.\nমন্তব্য:\nUBAQ PERFUMES-এর সুগন্ধির মান\nসম্পর্কে আমাদের প্রতিশ্রুতি হল যে আপনি\nযা পাবেন তা ঠিক সেই সুগন্ধি পাবেন।\nমূল্য:\n• মূল্যমান: সকল মূল্য বাংলাদেশী\nটাকা (BDT) তে",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1772983567,
+  "id": "20260308232556a7538cf8c011404f",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260308232556a7538cf8c011404f",
+  "usage": {
+    "completion_tokens": 306,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5252,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 5558
+  }
+}
